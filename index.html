@@ -1,0 +1,691 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#701d31">
+    <meta name="description" content="A little surprise made with love.">
+    <title>A Little Surprise For You ♡</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    >
+    <link rel="shortcut icon" type="image/x-icon" href="#">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="snow"></div>
+
+    <!-- WELCOME SCREEN -->
+    <section id="welcome" class="screen active">
+
+        <div class="welcome-card">
+
+            <div class="welcome-label">
+                ✦ A LITTLE SURPRISE FOR YOU ✦
+            </div>
+
+            <h1 class="welcome-title">
+                Something for You
+            </h1>
+
+            <p class="welcome-subtitle">
+                I prepared a little something special.
+                Tap the flowers to open your surprise.
+            </p>
+
+            <button
+                class="bouquet-button"
+                id="openBouquet"
+                aria-label="Open surprise"
+            >
+
+                <span class="bouquet-glow"></span>
+
+                <span class="bouquet-sparkle sparkle-one">✦</span>
+                <span class="bouquet-sparkle sparkle-two">✧</span>
+                <span class="bouquet-sparkle sparkle-three">♡</span>
+                <span class="bouquet-sparkle sparkle-four">✦</span>
+
+                <img
+                    class="bouquet"
+                    src="assets/flower-tulips-bouquet.png"
+                    alt="Pink tulip bouquet"
+                >
+
+            </button>
+
+            <div class="tap-hint">
+                ♡ TAP THE BOUQUET TO CONTINUE ♡
+            </div>
+
+            <div class="welcome-footer">
+                Made with a little extra love
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LOCK SCREEN -->
+    <section id="lock" class="screen">
+
+        <div class="lock-card premium-lock">
+
+            <div class="lock-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h2 class="lock-title">
+                A Little Secret ♡
+            </h2>
+
+            <p class="lock-subtitle">
+                Choose how you want to unlock your surprise.
+            </p>
+
+            <!-- UNLOCK METHODS -->
+            <div class="unlock-tabs">
+
+                <button class="unlock-tab active" data-method="finger">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    <span>Fingerprint</span>
+                </button>
+
+                <button class="unlock-tab" data-method="pin">
+                    <i class="fa-solid fa-keyboard"></i>
+                    <span>Passcode</span>
+                </button>
+
+            </div>
+
+
+            <!-- FINGERPRINT PANEL -->
+            <div class="unlock-panel active" id="fingerPanel">
+
+                <div class="finger-scanner" id="fingerScanner">
+
+                    <div class="finger-ring ring-one"></div>
+                    <div class="finger-ring ring-two"></div>
+
+                    <div class="fingerprint-icon">
+                        <i class="fa-solid fa-fingerprint"></i>
+                    </div>
+
+                    <div class="finger-scan-line"></div>
+
+                </div>
+
+                <h3 class="finger-title">
+                    Touch to Unlock
+                </h3>
+
+                <p class="finger-description">
+                    Place your finger on the glowing fingerprint.
+                </p>
+
+                <button class="finger-button" id="fingerButton">
+                    <i class="fa-solid fa-fingerprint"></i>
+                    SCAN FINGERPRINT
+                </button>
+
+                <p class="finger-message" id="fingerMessage" aria-live="polite">
+                    Waiting for fingerprint...
+                </p>
+
+                <p class="demo-note">
+                    Fingerprint animation demonstration
+                </p>
+
+            </div>
+
+
+            <!-- PASSCODE PANEL -->
+            <div class="unlock-panel" id="pinPanel">
+
+                <h3 class="pin-heading">
+                    Enter Your Secret Code
+                </h3>
+
+                <p class="pin-description">
+                    Enter your four-digit special password.
+                </p>
+
+                <div class="code-display">
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                    <span class="code-dot"></span>
+                </div>
+
+                <div class="keypad">
+
+                    <button class="key" data-number="1">1</button>
+                    <button class="key" data-number="2">2</button>
+                    <button class="key" data-number="3">3</button>
+
+                    <button class="key" data-number="4">4</button>
+                    <button class="key" data-number="5">5</button>
+                    <button class="key" data-number="6">6</button>
+
+                    <button class="key" data-number="7">7</button>
+                    <button class="key" data-number="8">8</button>
+                    <button class="key" data-number="9">9</button>
+
+                    <button class="key clear" id="clearCode">
+                        CLEAR
+                    </button>
+
+                    <button class="key" data-number="0">0</button>
+
+                    <button class="key clear" id="deleteCode">
+                        DELETE
+                    </button>
+
+                </div>
+
+                <p class="lock-message" id="lockMessage" aria-live="polite"></p>
+
+            </div>
+
+            <button class="back-button" id="backWelcome">
+                ← Back to Welcome
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- MAIN GIFT SCREEN -->
+    <section id="gift" class="screen">
+
+        <header class="gift-heading">
+
+            <div class="small-heading">
+                ✦ HAPPY NEW YEAR ✦
+            </div>
+
+            <h1>
+                A Letter For You ♡
+            </h1>
+
+        </header>
+
+
+        <!-- NEW ADMIRER-INSPIRED SCROLL LETTER -->
+        <section class="scroll-section">
+
+            <div class="scroll-heading">
+                ✦ A MESSAGE FROM MY HEART ✦
+            </div>
+
+            <h2 class="scroll-title">
+                To Someone Special ♡
+            </h2>
+
+            <p class="scroll-hint" id="scrollHint">
+                ✧ A little letter filled with sincere thoughts ✧
+                <br>
+                Tap the golden heart to open it 💌
+            </p>
+
+            <div class="scroll-container" id="scrollContainer">
+
+                <button
+                    class="scroll-trigger"
+                    id="scrollTrigger"
+                    aria-label="Unroll the letter"
+                    aria-expanded="false"
+                >
+
+                    <div class="scroll-top"></div>
+
+                    <div class="scroll-ribbon">
+                        ♥
+                    </div>
+
+                    <div class="scroll-label">
+                        SEALED WITH LOVE ♡
+                    </div>
+
+                    <div class="scroll-bottom"></div>
+
+                </button>
+
+
+                <!-- PARCHMENT LETTER -->
+                <div class="parchment" id="parchment">
+
+                    <div class="parchment-inner">
+
+                        <div class="parchment-decoration">
+                            ✧ ♡ ✧
+                        </div>
+
+                        <div class="letter-date">
+                            A LITTLE NOTE FOR YOU ♡
+                        </div>
+
+                        <h2>
+                            To My Special Someone ♡
+                        </h2>
+
+                        <p>
+                            Hi, Beautiful! ♡
+                        </p>
+
+                        <p>
+                            I don't really know where to begin,
+                            but I just want to take this little
+                            moment to tell you how much I
+                            appreciate having the chance to
+                            know someone like you.
+                        </p>
+
+                        <p>
+                            There's something genuinely special
+                            about you. Maybe it's the way you
+                            smile, the way you talk, your
+                            personality, or simply the little
+                            things that make you who you are.
+                            Whatever it is, I find myself
+                            appreciating those things more
+                            than you probably realize.
+                        </p>
+
+                        <p>
+                            Honestly, I never expected that
+                            someone could catch my attention
+                            in such a simple yet meaningful way.
+                            But here I am, wanting to know
+                            more about you, listen to your
+                            stories, learn about your interests,
+                            and discover the little things
+                            that make you happy.
+                        </p>
+
+                        <p>
+                            I know that getting to know someone
+                            takes time. That's why I don't want
+                            to rush anything. I'd rather take
+                            things slowly, enjoy our conversations,
+                            share random laughs, and appreciate
+                            every little opportunity to spend
+                            time getting to know you.
+                        </p>
+
+                        <p>
+                            I may not be the perfect person,
+                            and I might not always know the
+                            right words to say, but one thing
+                            I can promise is that my intentions
+                            are genuine. I want to show my
+                            appreciation not only through words
+                            but also through consistency,
+                            kindness, and respect.
+                        </p>
+
+                        <p>
+                            I don't expect you to feel the same
+                            way immediately, nor do I want you
+                            to feel pressured by this letter.
+                            I simply want you to know that
+                            someone out here genuinely admires
+                            you and is happy to have the chance
+                            to know you.
+                        </p>
+
+                        <p>
+                            If given the opportunity, I'd love
+                            to create more beautiful memories
+                            with you. More conversations,
+                            more laughter, more little moments,
+                            and hopefully more reasons for
+                            both of us to smile.
+                        </p>
+
+                        <p>
+                            So, for now, I'll just keep
+                            appreciating you and enjoying
+                            this little journey of getting
+                            to know each other. No rushing,
+                            no forcing, just genuine intentions
+                            and a sincere heart.
+                        </p>
+
+                        <p>
+                            And if there's one thing I hope
+                            you remember after reading this,
+                            it's that you are someone worth
+                            appreciating, someone worth knowing,
+                            and someone whose presence can
+                            make an ordinary day feel a little
+                            more beautiful.
+                        </p>
+
+                        <div class="scroll-signature">
+                            Sincerely, the person who admires you ♡
+                        </div>
+
+                        <div class="parchment-decoration">
+                            ✧ ───── ♡ ───── ✧
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p class="scroll-ending">
+                Every word comes straight from my heart. ♡
+            </p>
+
+        </section>
+
+
+        <!-- PHOTO GALLERY -->
+        <section class="gallery-section">
+
+            <h2 class="gallery-heading">
+                Our Little Memories ♡
+            </h2>
+
+            <p class="gallery-subtitle">
+                EVERY PICTURE HOLDS A LITTLE STORY
+            </p>
+
+            <div class="gallery">
+
+                <div class="photo-card" data-caption="Our First Memory ♡">
+                    <img src="#" alt="Our first memory">
+                    <p>Our First Memory ♡</p>
+                </div>
+
+                <div class="photo-card" data-caption="My Favorite Person 💗">
+                    <img src="#" alt="My favorite person">
+                    <p>My Favorite Person 💗</p>
+                </div>
+
+                <div class="photo-card" data-caption="Beautiful Moments ✨">
+                    <img src="#" alt="Beautiful moments">
+                    <p>Beautiful Moments ✨</p>
+                </div>
+
+                <div class="photo-card" data-caption="Together Always 💕">
+                    <img src="#" alt="Together memories">
+                    <p>Together Always 💕</p>
+                </div>
+
+                <div class="photo-card" data-caption="My Happiness 🌸">
+                    <img src="#" alt="Happy memories">
+                    <p>My Happiness 🌸</p>
+                </div>
+
+                <div class="photo-card" data-caption="A Moment to Remember ❤️">
+                    <img src="#" alt="A moment to remember">
+                    <p>A Moment to Remember ❤️</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- VIDEO SECTION -->
+        <section class="video-section">
+
+            <div class="video-label">
+                ✦ A SPECIAL LITTLE SURPRISE ✦
+            </div>
+
+            <h2 class="video-heading">
+                A Little Video, A Lot of Love ♡
+            </h2>
+
+            <p class="video-description">
+                Some moments are too beautiful to be forgotten.
+                Here's a little something I made for you. 💗
+            </p>
+
+            <div class="video-frame">
+
+                <video
+                    id="sweetVideo"
+                    controls
+                    playsinline
+                    preload="metadata"
+                    poster="video-cover.png"
+                >
+
+                    <source src="assets/video.mp4" type="video/mp4">
+
+                    Your browser does not support HTML5 video.
+
+                </video>
+
+            </div>
+
+            <div class="video-decoration">
+                ✦ ♡ ✧ ♡ ✦
+            </div>
+
+            <p class="video-message">
+                Every little moment with you is worth remembering. ♡
+            </p>
+
+            <p class="video-submessage">
+                A little video, made with a whole lot of love.
+                May we create many more beautiful memories together.
+            </p>
+
+        </section>
+
+
+        <!-- PUZZLE GAME -->
+        <section class="puzzle-section" id="puzzleSection">
+
+            <div class="puzzle-label">
+                ✦ ONE LITTLE GAME FOR YOU ✦
+            </div>
+
+            <h2 class="puzzle-title">
+                A Little Puzzle of Love ♡
+            </h2>
+
+            <p class="puzzle-description">
+                Before your final surprise, I have a
+                little challenge for you!
+
+                Put the scrambled flowers back together
+                by tapping the tiles next to the empty space. 🌷
+            </p>
+
+            <div class="puzzle-card">
+
+                <div class="puzzle-board" id="puzzleBoard"></div>
+
+                <div class="puzzle-stats">
+
+                    <div>
+                        YOUR MOVES
+                        <strong id="moveCount">0</strong>
+                    </div>
+
+                    <div>
+                        PUZZLE SIZE
+                        <strong>3 × 3</strong>
+                    </div>
+
+                </div>
+
+                <div class="puzzle-buttons">
+
+                    <button class="puzzle-button" id="shufflePuzzle">
+                        ↻ SHUFFLE AGAIN
+                    </button>
+
+                </div>
+
+                <p class="puzzle-message" id="puzzleMessage" aria-live="polite">
+                    You can do it! ♡
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL FLOWER SURPRISE -->
+        <section class="flower-surprise" id="flowerSurprise">
+
+            <div class="flower-title">
+                One More Surprise For You ♡
+            </div>
+
+            <p class="flower-subtitle">
+                Before you leave, I have one last little gift
+                prepared especially for you.
+            </p>
+
+            <div class="flower-image-wrapper">
+
+                <div class="flower-glow"></div>
+
+                <span
+                    class="floating-heart"
+                    style="top: 15%; left: 12%"
+                >
+                    ♡
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="top: 25%; right: 10%; animation-delay: 1s"
+                >
+                    💗
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="bottom: 20%; left: 5%; animation-delay: 1.5s"
+                >
+                    ♡
+                </span>
+
+                <span
+                    class="floating-heart"
+                    style="bottom: 15%; right: 8%; animation-delay: .5s"
+                >
+                    💕
+                </span>
+
+                <img
+                    src="assets/flower-tulips2-bouquet.png"
+                    alt="A special flower bouquet"
+                    class="surprise-bouquet"
+                >
+
+            </div>
+
+            <h2 class="flower-love-message">
+                These Flowers Are For You, Beautiful! ♡
+            </h2>
+
+            <p class="flower-final-message">
+                Just like these flowers, I hope your days
+                are always filled with beauty, happiness,
+                and countless reasons to smile.
+
+                <br><br>
+
+                You deserve all the beautiful things
+                this world has to offer. 🌷
+            </p>
+
+            <div class="final-countdown">
+
+                <p>
+                    Enjoy this little surprise ♡
+                </p>
+
+                <div class="countdown-circle">
+                    <span id="countdownTimer">5</span>
+                </div>
+
+                <p class="countdown-message" id="countdownMessage">
+                    This little moment is just for you...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ENDING -->
+        <div class="ending-note">
+            Here's to more beautiful memories together. ♡
+        </div>
+
+        <footer class="gift-footer">
+
+            MADE WITH LOVE · BABUUUU ♡
+
+            <br><br>
+
+            © Jerryyan2026
+
+        </footer>
+
+    </section>
+
+
+    <!-- PHOTO LIGHTBOX -->
+    <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Photo viewer"
+    >
+
+        <button
+            class="close-lightbox"
+            id="closeLightbox"
+            aria-label="Close photo viewer"
+        >
+            &times;
+        </button>
+
+        <div class="lightbox-content">
+
+            <img
+                id="lightboxImage"
+                src=""
+                alt="Enlarged memory"
+            >
+
+            <p class="lightbox-caption" id="lightboxCaption"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js" defer></script>
+</body>
+</html>
